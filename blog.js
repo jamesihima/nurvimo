@@ -7,7 +7,10 @@ const css=`
 .bl-head p{color:var(--dim);max-width:460px;margin:0;font-size:17px}
 .bl-kick{font:600 13px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--sky);margin:0 0 14px}
 .bl-art{display:block;position:relative;width:100%;border-radius:18px;overflow:hidden}
-.bl-art svg{position:absolute;inset:0;display:block;width:100%;height:100%}
+.bl-art svg,.bl-art img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;max-width:none}
+.bl-art{background:#0F2846}
+.bl-card .bl-art img,.bl-feat .bl-art img{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.bl-card:hover .bl-art img,.bl-feat:hover .bl-art img{transform:scale(1.04)}
 .bl-feat{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding:44px 0;border-bottom:1px solid var(--line);text-decoration:none}
 .bl-feat .bl-art{aspect-ratio:4/3}
 .bl-meta{display:flex;gap:12px;align-items:center;color:var(--dim);font-size:14px;margin-bottom:16px}
@@ -161,7 +164,8 @@ const P=[
 <p>Our free checklist turns these into 20 points you can work through before you commit. If the stakes are high, read it alongside a qualified professional.</p>`}
 ];
 window.BLOG=P;
-const art=k=>`<span class="bl-art" aria-hidden="true">${A[k]||''}</span>`;
+const PH={roadmap:'https://d2ol7oe51mr4n9.cloudfront.net/user_31Eohx9DoAzMOgf4iqqRCsDSGOA/e19fad30-4777-4389-8b13-6c2198dc8c94.jpg',gifts:'https://d2ol7oe51mr4n9.cloudfront.net/user_31Eohx9DoAzMOgf4iqqRCsDSGOA/fcf8ae37-8002-46fa-a189-a57b8bc13bbc.jpg',guide:'https://d2ol7oe51mr4n9.cloudfront.net/user_31Eohx9DoAzMOgf4iqqRCsDSGOA/c911be49-c623-4cdb-9f1d-091971e6c55e.jpg',deal:'https://d2ol7oe51mr4n9.cloudfront.net/user_31Eohx9DoAzMOgf4iqqRCsDSGOA/10be6203-a799-44c6-b92f-6fbd52455523.jpg',scen:'https://d2ol7oe51mr4n9.cloudfront.net/user_31Eohx9DoAzMOgf4iqqRCsDSGOA/7c2d34ee-932b-4ad8-a23d-d1f819dac549.jpg',index:'https://d2ol7oe51mr4n9.cloudfront.net/user_31Eohx9DoAzMOgf4iqqRCsDSGOA/09d6ac50-c954-4aa9-a68e-c3c06a45af43.jpg',bundle:'https://d2ol7oe51mr4n9.cloudfront.net/user_31Eohx9DoAzMOgf4iqqRCsDSGOA/67a3c021-0a80-4896-af2f-f0e5f03f756c.jpg',lease:'https://d2ol7oe51mr4n9.cloudfront.net/user_31Eohx9DoAzMOgf4iqqRCsDSGOA/e85158c1-1ef0-4750-9e2b-33d671cd945a.jpg'};
+const art=k=>`<span class="bl-art" aria-hidden="true">${PH[k]?`<img src="${PH[k]}" alt="" loading="lazy" decoding="async">`:(A[k]||'')}</span>`;
 const href=p=>'#blog-'+p.slug;
 const meta=p=>`<div class="bl-meta"><span class="bl-tag">${p.cat}</span><span>${p.date}</span></div>`;
 const card=p=>`<a class="bl-card" href="${href(p)}">${art(p.art)}${meta(p)}<h3>${p.title}</h3><p>${p.desc}</p><span class="bl-more">Read more <span>→</span></span></a>`;
